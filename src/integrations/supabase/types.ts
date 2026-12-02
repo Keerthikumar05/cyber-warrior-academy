@@ -21,6 +21,7 @@ export type Database = {
           skill_level: number
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           joined_at?: string
@@ -44,6 +45,7 @@ export type Database = {
           submitted_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           battle_id: string
           code: string
@@ -81,6 +83,7 @@ export type Database = {
           status: string
           winner: string | null
         }
+        ComputedFields: never
         Insert: {
           finished_at?: string | null
           id?: string
@@ -114,6 +117,7 @@ export type Database = {
           passed: boolean
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           code: string
           created_at?: string
@@ -149,6 +153,7 @@ export type Database = {
           title: string
           xp_reward: number
         }
+        ComputedFields: never
         Insert: {
           active?: boolean
           coin_reward?: number
@@ -185,6 +190,7 @@ export type Database = {
           thread_id: string
           upvotes: number
         }
+        ComputedFields: never
         Insert: {
           author_id: string
           body: string
@@ -227,6 +233,7 @@ export type Database = {
           upvotes: number
           world_slug: string | null
         }
+        ComputedFields: never
         Insert: {
           author_id: string
           body: string
@@ -263,6 +270,7 @@ export type Database = {
           thread_id: string | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -302,6 +310,7 @@ export type Database = {
           role: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           guild_id: string
           id?: string
@@ -337,6 +346,7 @@ export type Database = {
           tag: string
           total_xp: number
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           description?: string | null
@@ -368,6 +378,7 @@ export type Database = {
           role: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           content: string
           context?: Json | null
@@ -402,6 +413,7 @@ export type Database = {
           xp_multiplier_until: string | null
           xp_multiplier_value: number
         }
+        ComputedFields: never
         Insert: {
           avatar_url?: string | null
           coins?: number
@@ -441,6 +453,7 @@ export type Database = {
           id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           badge_slug: string
           earned_at?: string
@@ -468,6 +481,7 @@ export type Database = {
           user_id: string
           world_slug: string
         }
+        ComputedFields: never
         Insert: {
           attempts?: number
           best_score?: number
@@ -505,6 +519,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           claimed?: boolean
           completed?: boolean
@@ -542,6 +557,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -565,6 +581,7 @@ export type Database = {
           source: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           amount: number
           created_at?: string
@@ -594,6 +611,7 @@ export type Database = {
           username: string | null
           xp: number | null
         }
+        ComputedFields: never
         Relationships: []
       }
       leaderboard_weekly: {
@@ -605,6 +623,7 @@ export type Database = {
           username: string | null
           weekly_xp: number | null
         }
+        ComputedFields: never
         Relationships: []
       }
     }
