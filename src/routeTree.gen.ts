@@ -13,6 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as AlgoDemoRouteImport } from './routes/algo-demo'
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as BattleRouteImport } from './routes/battle'
+import { Route as DashboardRouteImport } from './routes/dashboard'
 import { Route as ForumRouteImport } from './routes/forum'
 import { Route as GuildsRouteImport } from './routes/guilds'
 import { Route as LeaderboardRouteImport } from './routes/leaderboard'
@@ -40,6 +41,11 @@ const AuthRoute = AuthRouteImport.update({
 const BattleRoute = BattleRouteImport.update({
   id: '/battle',
   path: '/battle',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DashboardRoute = DashboardRouteImport.update({
+  id: '/dashboard',
+  path: '/dashboard',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ForumRoute = ForumRouteImport.update({
@@ -88,6 +94,7 @@ export interface FileRoutesByFullPath {
   '/algo-demo': typeof AlgoDemoRoute
   '/auth': typeof AuthRoute
   '/battle': typeof BattleRoute
+  '/dashboard': typeof DashboardRoute
   '/forum': typeof ForumRouteWithChildren
   '/guilds': typeof GuildsRoute
   '/leaderboard': typeof LeaderboardRoute
@@ -102,6 +109,7 @@ export interface FileRoutesByTo {
   '/algo-demo': typeof AlgoDemoRoute
   '/auth': typeof AuthRoute
   '/battle': typeof BattleRoute
+  '/dashboard': typeof DashboardRoute
   '/forum': typeof ForumRouteWithChildren
   '/guilds': typeof GuildsRoute
   '/leaderboard': typeof LeaderboardRoute
@@ -117,6 +125,7 @@ export interface FileRoutesById {
   '/algo-demo': typeof AlgoDemoRoute
   '/auth': typeof AuthRoute
   '/battle': typeof BattleRoute
+  '/dashboard': typeof DashboardRoute
   '/forum': typeof ForumRouteWithChildren
   '/guilds': typeof GuildsRoute
   '/leaderboard': typeof LeaderboardRoute
@@ -133,6 +142,7 @@ export interface FileRouteTypes {
     | '/algo-demo'
     | '/auth'
     | '/battle'
+    | '/dashboard'
     | '/forum'
     | '/guilds'
     | '/leaderboard'
@@ -147,6 +157,7 @@ export interface FileRouteTypes {
     | '/algo-demo'
     | '/auth'
     | '/battle'
+    | '/dashboard'
     | '/forum'
     | '/guilds'
     | '/leaderboard'
@@ -161,6 +172,7 @@ export interface FileRouteTypes {
     | '/algo-demo'
     | '/auth'
     | '/battle'
+    | '/dashboard'
     | '/forum'
     | '/guilds'
     | '/leaderboard'
@@ -176,6 +188,7 @@ export interface RootRouteChildren {
   AlgoDemoRoute: typeof AlgoDemoRoute
   AuthRoute: typeof AuthRoute
   BattleRoute: typeof BattleRoute
+  DashboardRoute: typeof DashboardRoute
   ForumRoute: typeof ForumRouteWithChildren
   GuildsRoute: typeof GuildsRoute
   LeaderboardRoute: typeof LeaderboardRoute
@@ -213,6 +226,13 @@ declare module '@tanstack/react-router' {
       path: '/battle'
       fullPath: '/battle'
       preLoaderRoute: typeof BattleRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/dashboard': {
+      id: '/dashboard'
+      path: '/dashboard'
+      fullPath: '/dashboard'
+      preLoaderRoute: typeof DashboardRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/forum': {
@@ -289,6 +309,7 @@ const rootRouteChildren: RootRouteChildren = {
   AlgoDemoRoute: AlgoDemoRoute,
   AuthRoute: AuthRoute,
   BattleRoute: BattleRoute,
+  DashboardRoute: DashboardRoute,
   ForumRoute: ForumRouteWithChildren,
   GuildsRoute: GuildsRoute,
   LeaderboardRoute: LeaderboardRoute,
