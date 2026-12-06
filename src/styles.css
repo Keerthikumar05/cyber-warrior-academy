@@ -47,57 +47,55 @@
 }
 
 :root {
-  --radius: 0.75rem;
+  --radius: 0.5rem;
 
-  /* Near-black surfaces */
-  --background: oklch(0.13 0.02 270);
+  /* Midnight surfaces */
+  --background: oklch(0.12 0.025 252);
   --foreground: oklch(0.97 0.01 220);
-  --surface: oklch(0.17 0.025 270);
-  --surface-2: oklch(0.21 0.03 270);
-  --card: oklch(0.17 0.025 270);
+  --surface: oklch(0.16 0.025 252);
+  --surface-2: oklch(0.2 0.03 252);
+  --card: oklch(0.16 0.025 252);
   --card-foreground: oklch(0.97 0.01 220);
-  --popover: oklch(0.19 0.03 270);
+  --popover: oklch(0.18 0.03 252);
   --popover-foreground: oklch(0.97 0.01 220);
 
-  /* Neon cyan primary */
-  --primary: oklch(0.82 0.18 195);
-  --primary-foreground: oklch(0.12 0.02 270);
-  --primary-glow: oklch(0.88 0.2 195);
+  /* Electric cyan primary */
+  --primary: oklch(0.82 0.15 198);
+  --primary-foreground: oklch(0.12 0.02 252);
+  --primary-glow: oklch(0.88 0.17 198);
 
-  /* Neon purple secondary */
-  --secondary: oklch(0.62 0.27 305);
-  --secondary-foreground: oklch(0.98 0.01 305);
-  --secondary-glow: oklch(0.7 0.3 305);
+  /* Controlled violet secondary */
+  --secondary: oklch(0.67 0.2 300);
+  --secondary-foreground: oklch(0.98 0.01 300);
+  --secondary-glow: oklch(0.72 0.22 300);
 
   /* Gold accent — XP, achievements, rewards */
   --accent: oklch(0.84 0.17 85);
   --accent-foreground: oklch(0.15 0.04 85);
 
-  --muted: oklch(0.24 0.025 270);
-  --muted-foreground: oklch(0.68 0.03 250);
+  --muted: oklch(0.23 0.025 252);
+  --muted-foreground: oklch(0.7 0.025 235);
 
   --destructive: oklch(0.65 0.24 25);
   --destructive-foreground: oklch(0.98 0 0);
   --success: oklch(0.78 0.18 155);
   --success-foreground: oklch(0.12 0.04 155);
 
-  --border: oklch(0.3 0.04 270 / 60%);
-  --input: oklch(0.24 0.03 270);
-  --ring: oklch(0.82 0.18 195);
+  --border: oklch(0.32 0.035 250 / 65%);
+  --input: oklch(0.2 0.025 252);
+  --ring: oklch(0.82 0.15 198);
 
   /* Gradients & shadows */
-  --gradient-primary: linear-gradient(135deg, oklch(0.82 0.18 195) 0%, oklch(0.62 0.27 305) 100%);
-  --gradient-card: linear-gradient(160deg, oklch(0.19 0.03 270) 0%, oklch(0.14 0.025 270) 100%);
-  --gradient-hero: radial-gradient(ellipse at top, oklch(0.62 0.27 305 / 0.25), transparent 60%),
-                   radial-gradient(ellipse at bottom, oklch(0.82 0.18 195 / 0.18), transparent 60%);
+  --gradient-primary: linear-gradient(135deg, oklch(0.82 0.15 198) 0%, oklch(0.67 0.2 300) 100%);
+  --gradient-card: linear-gradient(160deg, oklch(0.18 0.03 252) 0%, oklch(0.14 0.025 252) 100%);
   --gradient-gold: linear-gradient(135deg, oklch(0.88 0.17 85) 0%, oklch(0.72 0.18 60) 100%);
 
-  --glow-cyan: 0 0 24px oklch(0.82 0.18 195 / 0.55), 0 0 60px oklch(0.82 0.18 195 / 0.25);
-  --glow-purple: 0 0 24px oklch(0.62 0.27 305 / 0.55), 0 0 60px oklch(0.62 0.27 305 / 0.3);
+  --glow-cyan: 0 0 18px oklch(0.82 0.15 198 / 0.35), 0 0 38px oklch(0.82 0.15 198 / 0.14);
+  --glow-purple: 0 0 18px oklch(0.67 0.2 300 / 0.35), 0 0 38px oklch(0.67 0.2 300 / 0.16);
   --glow-gold: 0 0 22px oklch(0.84 0.17 85 / 0.55), 0 0 50px oklch(0.84 0.17 85 / 0.25);
 
-  --shadow-panel: 0 10px 40px -10px oklch(0 0 0 / 0.6), 0 0 0 1px oklch(0.3 0.04 270 / 0.6);
-  --shadow-elevated: 0 30px 60px -20px oklch(0 0 0 / 0.7), 0 0 0 1px oklch(0.82 0.18 195 / 0.25);
+  --shadow-panel: 0 10px 32px -10px oklch(0 0 0 / 0.55), 0 0 0 1px oklch(0.32 0.035 250 / 0.55);
+  --shadow-elevated: 0 24px 48px -20px oklch(0 0 0 / 0.65), 0 0 0 1px oklch(0.82 0.15 198 / 0.2);
 }
 
 .dark {
@@ -111,13 +109,9 @@
     background-color: var(--color-background);
     color: var(--color-foreground);
     font-family: var(--font-sans);
-    background-image:
-      radial-gradient(circle at 20% -10%, oklch(0.62 0.27 305 / 0.18), transparent 50%),
-      radial-gradient(circle at 80% 110%, oklch(0.82 0.18 195 / 0.14), transparent 55%);
-    background-attachment: fixed;
     -webkit-font-smoothing: antialiased;
   }
-  h1, h2, h3, .font-display { font-family: var(--font-display); letter-spacing: 0.01em; }
+  h1, h2, h3, .font-display { font-family: var(--font-display); letter-spacing: 0; }
   code, pre, .font-mono { font-family: var(--font-mono); }
 
   ::selection { background: oklch(0.82 0.18 195 / 0.35); color: var(--foreground); }
@@ -133,8 +127,8 @@
 
 @utility grid-bg {
   background-image:
-    linear-gradient(oklch(0.82 0.18 195 / 0.06) 1px, transparent 1px),
-    linear-gradient(90deg, oklch(0.82 0.18 195 / 0.06) 1px, transparent 1px);
+    linear-gradient(oklch(0.82 0.15 198 / 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, oklch(0.82 0.15 198 / 0.045) 1px, transparent 1px);
   background-size: 40px 40px;
 }
 
@@ -172,7 +166,7 @@
   background: var(--gradient-primary);
   color: var(--primary-foreground);
   font-weight: 600;
-  letter-spacing: 0.04em;
+  letter-spacing: 0;
   text-transform: uppercase;
   padding: 0.85rem 1.6rem;
   border-radius: var(--radius);
@@ -197,7 +191,7 @@
   padding: 0.7rem 1.3rem;
   border-radius: var(--radius);
   font-weight: 600;
-  letter-spacing: 0.04em;
+  letter-spacing: 0;
   transition: all 0.18s ease;
   cursor: pointer;
   display: inline-flex;
@@ -240,7 +234,7 @@
   border-radius: 999px;
   font-size: 0.75rem;
   font-weight: 600;
-  letter-spacing: 0.06em;
+  letter-spacing: 0;
   text-transform: uppercase;
   background: var(--surface-2);
   border: 1px solid var(--border);
@@ -282,5 +276,56 @@
     pointer-events: none;
     animation: scan 8s linear infinite;
     border-radius: inherit;
+  }
+}
+
+@layer components {
+  .world-node {
+    position: relative;
+    display: grid;
+    grid-template-columns: 3.25rem minmax(0, 1fr);
+    gap: 1rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .world-node-index {
+    position: relative;
+    display: grid;
+    place-items: start center;
+    padding-top: 1.35rem;
+    border-right: 1px solid var(--border);
+    font-family: var(--font-mono);
+    font-size: 0.9rem;
+  }
+
+  .world-node-index::after {
+    position: absolute;
+    top: 2rem;
+    right: -0.25rem;
+    width: 0.45rem;
+    height: 0.45rem;
+    border: 1px solid currentColor;
+    background: var(--background);
+    content: "";
+  }
+
+  .academy-world-row:nth-child(even) {
+    background: color-mix(in oklab, var(--surface) 36%, transparent);
+  }
+
+  @media (max-width: 639px) {
+    .world-node {
+      grid-template-columns: 2.5rem minmax(0, 1fr);
+      gap: 0.75rem;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }
