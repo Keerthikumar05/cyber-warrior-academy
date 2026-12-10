@@ -63,6 +63,8 @@ export function CodeRunner({ step, onSolved, onContext }: Props) {
     setErrors("");
     try {
       const tests: TestResult[] = [];
+      let lastStdout = "";
+      let lastErrors = "";
       for (const t of step.tests) {
         const res = await runPython(code);
         let passed = res.ok;
@@ -101,18 +103,20 @@ export function CodeRunner({ step, onSolved, onContext }: Props) {
           }
         }
         tests.push({ label: t.label, passed, detail });
-        setOutput(res.stdout);
-        setErrors(res.error ? `${res.error}\n${res.stderr}` : res.stderr);
+        lastStdout = res.stdout;
+        lastErrors = res.error ? `${res.error}\n${res.stderr}` : res.stderr;
+        setOutput(lastStdout);
+        setErrors(lastErrors);
         if (!passed) break;
       }
       setResults(tests);
       const allPassed = tests.every((t) => t.passed);
-      const lastErr = tests.find((t) => !t.passed)?.detail ?? errors;
+      const lastErr = tests.find((t) => !t.passed)?.detail ?? lastErrors;
       onContext?.({ userCode: code, lastError: allPassed ? undefined : lastErr });
       if (allPassed) {
         onSolved();
       }
-      persistSubmission(allPassed, output).catch(() => {});
+      persistSubmission(allPassed, lastStdout).catch(() => {});
     } finally {
       setRunning(false);
     }

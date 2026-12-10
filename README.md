@@ -23,59 +23,70 @@ Built on **TanStack Start** (React 19 + SSR) with **Lovable Cloud** (Supabase) f
 - **Backend:** Supabase (Postgres + RLS + Auth), TanStack `createServerFn` server functions
 - **AI:** Lovable AI Gateway (Gemini 3 Flash) via the Vercel AI SDK
 - **Code execution:** Pyodide (CPython in WebAssembly), Monaco editor
-- **Runtime:** Cloudflare Workers (via the TanStack Start adapter)
+- **Runtime / hosting:** Nitro (Vercel preset when `VERCEL=1`; the Lovable config defaults to Cloudflare for other builds)
 
 ---
 
-## Local development
+## Local development (Windows 11 + VS Code)
 
 ### Prerequisites
 
-- **Bun** ≥ 1.1 (recommended) or **Node.js** ≥ 20 with npm
-- A Supabase project (free tier is fine) — or use [Lovable Cloud](https://lovable.dev) which provisions one automatically.
+- **Node.js** 22.12+ (tested target: v24.11.0) and **npm** 10+ (tested target: 11.6.1)
+- A Supabase project (this app uses `https://etkmedwqcjkxnfxwjyfd.supabase.co`) and its **publishable (anon) key**
 
-### Setup
+### First-time setup (PowerShell, from the project folder)
 
-```bash
-# 1. Install dependencies
-bun install            # or: npm install
+```powershell
+# 1. Clean install. This also regenerates package-lock.json so it contains the
+#    Windows AND Linux native binaries (fixes "Cannot find module @rolldown/binding-win32-x64-msvc").
+powershell -ExecutionPolicy Bypass -File .\scripts\windows-clean-install.ps1
 
-# 2. Configure environment
-cp .env.example .env
-# then edit .env with your Supabase URL + publishable key and your LOVABLE_API_KEY
+# 2. Environment variables (placeholders only in .env.example - paste your own values)
+Copy-Item .env.example .env
+code .env
 
-# 3. Apply database migrations to your Supabase project
-#    (run the SQL in supabase/migrations/ in order, via the Supabase SQL editor
-#     or the supabase CLI: `supabase db push`)
-
-# 4. Start the dev server
-bun run dev            # or: npm run dev
+# 3. Start the dev server (open the URL printed in the terminal)
+npm run dev
 ```
 
-The app is now running at http://localhost:8080.
+If you only ever use `npm install` with the lockfile shipped in this repo and it fails with a missing
+`win32-x64-msvc` binding, run step 1 - it is the fix. `npm run check:lock` tells you whether the lockfile is healthy.
 
-### Available scripts
+### Scripts
 
 | Command | What it does |
 |---|---|
-| `bun run dev` | Start the Vite dev server with HMR |
-| `bun run build` | Production build (Cloudflare Worker output) |
-| `bun run start` | Preview the production build locally |
-| `bun run lint` | ESLint over the project |
+| `npm run dev` | Vite dev server with HMR |
+| `npm run build` | Production build |
+| `npm run preview` | Preview the production build locally |
+| `npm run lint` | ESLint over the project |
+| `npm run check:lock` | Verifies package-lock.json has Windows + Linux native binaries |
+
+### Applying database migrations
+
+Run the SQL files in `supabase/migrations/` in order (Supabase SQL editor or `supabase db push`).
+The newest file, `20260622000000_leaderboard_public_read.sql`, is **additive only** (two read-only functions) and is
+what makes the global leaderboard show every player. Review it before applying; rollback instructions are in its header.
 
 ---
 
 ## Environment variables
 
-See `.env.example` for the full list. Summary:
+Names only - never commit real values. `.env` is git-ignored.
 
-| Variable | Where used | Notes |
+| Variable | Where it must be set | Notes |
 |---|---|---|
-| `VITE_SUPABASE_URL` / `VITE_SUPABASE_PUBLISHABLE_KEY` / `VITE_SUPABASE_PROJECT_ID` | Browser | Publishable keys — safe to ship to the client. RLS protects data. |
-| `SUPABASE_URL` / `SUPABASE_PUBLISHABLE_KEY` | SSR | Mirror of the VITE_* vars for server-side rendering. |
-| `LOVABLE_API_KEY` | Server only | Required for the AI mentor. Never expose to the client. |
+| `VITE_SUPABASE_URL` | `.env`, Vercel | Public. Browser. |
+| `VITE_SUPABASE_PUBLISHABLE_KEY` | `.env`, Vercel | Public (anon) key. RLS protects data. |
+| `VITE_SUPABASE_PROJECT_ID` | `.env`, Vercel | Public project ref (`etkmedwqcjkxnfxwjyfd`). |
+| `SUPABASE_URL` | `.env`, Vercel | Server-side rendering mirror of the URL. |
+| `SUPABASE_PUBLISHABLE_KEY` | `.env`, Vercel | Server-side mirror of the publishable key. |
+| `SUPABASE_PROJECT_ID` | `.env`, Vercel | Server-side mirror. |
+| `LOVABLE_API_KEY` | `.env`, Vercel (server only) | Powers the Cipher AI mentor. Never prefix with `VITE_`. |
+| `VITE_SOCKET_URL` | optional | Only if you deploy `socket-server/`. |
 
-> **Service role key** and DB password are intentionally **not** used — server functions authenticate as the calling user via `requireSupabaseAuth` middleware and rely on RLS.
+`SUPABASE_SERVICE_ROLE_KEY` is **not required**: the generated admin client (`client.server.ts`) is not imported anywhere.
+Do not add the service-role key to Vercel or to any `VITE_*` variable.
 
 ---
 
@@ -96,7 +107,7 @@ src/
   lib/
     missions/          # Mission content (logic-land, python-kingdom)
     mentor.functions.ts# AI mentor server function
-    pyodide.ts         # In-browser Python runtime
+    pyodide.ts         # Python runtime client (talks to the Web Worker below)
     progress.ts        # Guest-mode localStorage progression
   integrations/supabase/  # Auto-generated client + auth middleware
 supabase/
@@ -106,29 +117,21 @@ supabase/
 
 ---
 
-## Deployment
+## Deployment (Vercel)
 
-The build targets the **Cloudflare Workers** runtime via the TanStack Start adapter.
+`vite.config.ts` pins the Nitro **Vercel** preset when the `VERCEL` environment variable is set (Vercel sets it
+automatically), producing the `.vercel/output` Build Output with the SSR function. `vercel.json` sets the framework
+to `tanstack-start` and the install command to `npm install` (so the presence of `bun.lock` cannot switch Vercel to Bun).
 
-### Deploy via Lovable (easiest)
+1. Push the repaired code to a **branch** (not `main`) - Vercel builds a Preview Deployment automatically.
+2. In Vercel -> Project -> Settings -> Environment Variables, add every variable in the table above for **Preview and Production**.
+3. Open the Preview URL and test: direct links (`/leaderboard`, `/forum`, `/play/<world>/<mission>`), refresh on each,
+   login, a Python mission (run + an infinite loop `while True: pass`), leaderboard, Cipher.
+4. Only after the preview passes, merge to `main` to update `https://cyber-warrior-academy-xo95.vercel.app`.
 
-1. Open the project in [Lovable](https://lovable.dev).
-2. Click **Publish** in the top-right.
-
-### Deploy to Cloudflare Workers manually
-
-```bash
-bun run build
-# Output is in .output/ — deploy with wrangler:
-npx wrangler deploy
-```
-
-Set the runtime secrets in your Cloudflare dashboard (or via `wrangler secret put`):
-`SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY`, `LOVABLE_API_KEY`.
-
-### Other targets
-
-The build is a standard Web Fetch handler (`src/server.ts`). It can be adapted to Node, Vercel Edge, or Deno Deploy by swapping the TanStack Start target in `vite.config.ts`.
+**Google sign-in:** this app signs in with Google through Lovable Cloud's OAuth broker (`@lovable.dev/cloud-auth-js`,
+`/~oauth/*`). That broker is served by Lovable hosting, so it is expected NOT to work on a plain Vercel domain. See
+`REPAIR_NOTES.md` -> "Open risks" for the options. Email/password login does not depend on it.
 
 ---
 
@@ -146,3 +149,10 @@ The 6-step `MissionStep` union (`intro | concept | practice | code | boss | mast
 ## License
 
 MIT — go build the universe.
+
+---
+
+## Repair notes
+
+See `REPAIR_NOTES.md` for what changed in the technical repair pass, what was verified and what still needs local verification.
+Original copies of every modified file are in `.repair-backup/`.

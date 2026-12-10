@@ -37,3 +37,12 @@ dist-ssr
 desktop-release/
 .env
 .env.local-backup
+
+# Environment files (keep only the example)
+.env.*
+!.env.example
+
+# Dependency regeneration helper output
+package-lock.before-regen.json
+
+.vercel

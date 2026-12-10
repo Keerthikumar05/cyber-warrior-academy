@@ -24,9 +24,20 @@ function LeaderboardPage() {
   useEffect(() => {
     setLoading(true);
     (async () => {
-      const view = tab === "weekly" ? "leaderboard_weekly" : "leaderboard_alltime";
-      const { data } = await supabase.from(view).select("*").limit(100);
-      setRows((data as Row[]) ?? []);
+      // Global ranking comes from SECURITY DEFINER functions (migration
+      // 20260622000000_leaderboard_public_read.sql). If that migration has not been
+      // applied yet, fall back to the original views (which only show the caller's row).
+      const rpc =
+        tab === "weekly"
+          ? await supabase.rpc("get_leaderboard_weekly", { _limit: 100 })
+          : await supabase.rpc("get_leaderboard_alltime", { _limit: 100 });
+      if (!rpc.error && rpc.data) {
+        setRows(rpc.data as Row[]);
+      } else {
+        const view = tab === "weekly" ? "leaderboard_weekly" : "leaderboard_alltime";
+        const { data } = await supabase.from(view).select("*").limit(100);
+        setRows((data as Row[]) ?? []);
+      }
       setLoading(false);
     })();
   }, [tab]);

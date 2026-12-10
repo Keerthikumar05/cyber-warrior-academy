@@ -12,6 +12,7 @@
     "build:dev": "vite build --mode development",
     "preview": "vite preview",
     "lint": "eslint .",
+    "check:lock": "node scripts/check-lockfile.mjs",
     "format": "prettier --write .",
     "cap:add:android": "cap add android",
     "cap:sync": "cap sync android",

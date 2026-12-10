@@ -1,4 +1,4 @@
-import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
+import { createFileRoute, Link, Outlet, useChildMatches, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { PlayerHUD } from "@/components/hud/PlayerHUD";
@@ -28,7 +28,16 @@ interface Thread {
   author_id: string;
 }
 
+// /forum/$threadId is a child route of /forum. Without an <Outlet/> the thread page
+// never rendered (the list was shown for every /forum/<id> URL). Render the child
+// when one is matched, otherwise the thread list.
 function ForumPage() {
+  const childMatches = useChildMatches();
+  if (childMatches.length > 0) return <Outlet />;
+  return <ForumList />;
+}
+
+function ForumList() {
   const navigate = useNavigate();
   const [threads, setThreads] = useState<Thread[]>([]);
   const [loading, setLoading] = useState(true);
