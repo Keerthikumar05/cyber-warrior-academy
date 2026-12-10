@@ -648,6 +648,28 @@ export type Database = {
         }
         Returns: Json
       }
+      get_leaderboard_alltime: {
+        Args: { _limit?: number }
+        Returns: {
+          avatar_url: string | null
+          level: number
+          rank: number
+          user_id: string
+          username: string | null
+          xp: number
+        }[]
+      }
+      get_leaderboard_weekly: {
+        Args: { _limit?: number }
+        Returns: {
+          avatar_url: string | null
+          level: number
+          rank: number
+          user_id: string
+          username: string | null
+          weekly_xp: number
+        }[]
+      }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]

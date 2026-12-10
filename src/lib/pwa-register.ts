@@ -49,6 +49,14 @@ export async function registerPWA(): Promise<void> {
     return;
   }
 
+  // Remove the page-navigation cache created by earlier service-worker versions
+  // (it could serve a cached page for the wrong route).
+  try {
+    if ("caches" in window) await caches.delete("html-nav");
+  } catch {
+    /* ignore */
+  }
+
   try {
     const { registerSW } = await import("virtual:pwa-register");
     registerSW({ immediate: true });

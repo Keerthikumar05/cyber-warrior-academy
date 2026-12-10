@@ -38,20 +38,16 @@ export default defineConfig({
           "manifest.webmanifest",
         ],
         workbox: {
-          globPatterns: ["**/*.{js,css,html,svg,png,ico,webp,woff2}"],
-          navigateFallback: "/",
-          navigateFallbackDenylist: [/^\/api\//, /^\/~oauth/, /^\/_server/],
+          // SSR app: there is no static index.html to fall back to, so the service worker
+          // must NEVER answer page navigations itself. Navigations (including nested routes,
+          // refreshes and OAuth callbacks) always go straight to the server. The service
+          // worker only caches static, content-hashed assets.
+          globPatterns: ["**/*.{js,css,svg,png,ico,webp,woff2}"],
+          navigateFallback: null,
+          skipWaiting: true,
+          clientsClaim: true,
           cleanupOutdatedCaches: true,
           runtimeCaching: [
-            {
-              urlPattern: ({ request }) => request.mode === "navigate",
-              handler: "NetworkFirst",
-              options: {
-                cacheName: "html-nav",
-                networkTimeoutSeconds: 5,
-                expiration: { maxEntries: 40, maxAgeSeconds: 60 * 60 * 24 },
-              },
-            },
             {
               urlPattern: ({ url, sameOrigin }) =>
                 sameOrigin && /\.(?:js|css|woff2?|png|jpg|jpeg|svg|webp|ico)$/.test(url.pathname),
